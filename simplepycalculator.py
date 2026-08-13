@@ -40,3 +40,22 @@ def calculator():
         if choice not in ["1", "2", "3", "4"]:
             print("Invalid option! Try again.")
             continue
+
+        first = read_number("Enter the first number: ")
+        second = read_number("Enter the second number: ")
+
+        if choice == "1":
+            print("Result:", add(first, second))
+        elif choice == "2":
+            print("Result:", subtract(first, second))
+        elif choice == "3":
+            print("Result:", multiply(first, second))
+        else:
+            try:
+                result = divide(first, second)
+            except ZeroDivisionError:
+                print("Error: you cannot divide by zero!")
+            else:
+                print("Result:", result)
+
+calculator()
